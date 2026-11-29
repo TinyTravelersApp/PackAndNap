@@ -221,6 +221,81 @@
     @media (min-width: 760px) {
       .screens { display: grid; grid-template-columns: repeat(4, 1fr); overflow-x: visible; }
     }
+
+    .promo-banner {
+      background: #fff;
+      color: #2c3e50;
+      text-align: center;
+      padding: 16px 20px 18px;
+      border-bottom: 3px solid #6c5ce7;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .promo-banner-inner { max-width: 800px; margin: 0 auto; }
+    .promo-headline {
+      margin: 0 0 6px;
+      color: #6c5ce7;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .promo-code-line { margin: 0 0 12px; font-size: 1.05rem; }
+    .promo-android-code { white-space: nowrap; }
+    .promo-code {
+      display: inline-block;
+      margin-left: 2px;
+      padding: 2px 8px;
+      background: #f0edff;
+      color: #6c5ce7;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #6c5ce7;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      text-align: center;
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    .promo-btn:hover { text-decoration: none; opacity: 0.92; color: #fff; }
+    .promo-btn:focus-visible {
+      outline: 3px solid #6c5ce7;
+      outline-offset: 3px;
+    }
+    .promo-android {
+      margin: 12px 0 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #4a5568;
+    }
+    .promo-fineprint {
+      margin: 10px 0 0;
+      font-size: 0.82rem;
+      color: #7f8c8d;
+    }
+
+    html[data-store-platform="android"] .promo-banner-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    html[data-store-platform="android"] .promo-android { order: 3; }
+    html[data-store-platform="android"] .promo-btn { order: 4; width: auto; min-width: min(100%, 320px); margin-top: 12px; }
+    html[data-store-platform="android"] .promo-fineprint { order: 5; }
+    @media (max-width: 600px) {
+      .promo-banner { padding: 14px 16px 16px; }
+      .promo-headline { font-size: 1.15rem; }
+      .promo-btn { width: 100%; }
+    }
   </style>
   <script>
   (function () {
@@ -264,6 +339,15 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
+  <aside class="promo-banner" aria-label="Premium offer">
+    <div class="promo-banner-inner">
+      <p class="promo-headline">The first 100 parents get a month of Premium</p>
+      <p class="promo-code-line">Use code <strong class="promo-code">PACKNAP</strong></p>
+      <a class="promo-btn" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'RedeemClick', {store: 'app_store', code: 'PACKNAP'}); }">Redeem on iPhone</a>
+      <p class="promo-android">On Android: Play Store &gt; your profile &gt; Payments &amp; subscriptions &gt; <span class="promo-android-code">Redeem code &gt; <strong class="promo-code">PACKNAP</strong></span></p>
+      <p class="promo-fineprint">Then $4.99/month. Cancel anytime. Offer ends Dec 31,&nbsp;2026.</p>
+    </div>
+  </aside>
   <header>
     <h1>Pack & Nap</h1>
     <div class="tagline">Pack smarter. Nap easier.</div>
