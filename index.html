@@ -233,8 +233,10 @@
       color: #2c3e50;
       text-align: center;
       padding: 16px 20px 18px;
-      border-bottom: 3px solid #6c5ce7;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      margin: 20px auto 0;
+      max-width: 800px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
     .promo-banner-inner { max-width: 800px; margin: 0 auto; }
     .promo-headline {
@@ -298,7 +300,7 @@
     html[data-store-platform="android"] .promo-btn { order: 4; width: auto; min-width: min(100%, 320px); margin-top: 12px; }
     html[data-store-platform="android"] .promo-fineprint { order: 5; }
     @media (max-width: 600px) {
-      .promo-banner { padding: 10px 16px 12px; }
+      .promo-banner { padding: 10px 16px 12px; margin: 14px auto 0; }
       .promo-headline { font-size: 1.05rem; margin: 0 0 4px; }
       .promo-code-line { margin: 0 0 8px; font-size: 0.98rem; }
       .promo-btn { width: 100%; min-height: 46px; padding: 10px 18px; font-size: 1rem; }
@@ -308,7 +310,7 @@
     @media (max-width: 600px) and (max-height: 700px) {
       header { padding: 16px 16px 18px; }
       h1 { font-size: 1.7rem; }
-      .promo-banner { padding: 8px 14px 10px; }
+      .promo-banner { padding: 8px 14px 10px; margin: 12px auto 0; }
       .store-cta { margin: 10px auto 0; }
     }
   </style>
@@ -356,15 +358,6 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
-  <aside class="promo-banner" aria-label="Premium offer">
-    <div class="promo-banner-inner">
-      <p class="promo-headline">The first 100 parents get a month of Premium</p>
-      <p class="promo-code-line">Use code <strong class="promo-code">PACKNAP</strong></p>
-      <a class="promo-btn" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'RedeemClick', {store: 'app_store', code: 'PACKNAP'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('redeem_click_ios', {store: 'app_store', code: 'PACKNAP'}); }">Redeem on iPhone</a>
-      <p class="promo-android">On Android: open Pack &amp; Nap &gt; Premium &gt; Monthly, then on the Google Play sheet tap your payment method &gt; <span class="promo-android-code">Redeem code &gt; <strong class="promo-code">PACKNAP</strong></span></p>
-      <p class="promo-fineprint">Then $4.99/month. Cancel anytime. Offer ends Dec 31,&nbsp;2026.</p>
-    </div>
-  </aside>
   <header>
     <h1>Pack & Nap</h1>
     <div class="tagline">Pack smarter. Nap easier.</div>
@@ -378,6 +371,15 @@
       <p class="store-alt store-alt-ios"><a href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">On Android? Get it on Google Play</a></p>
       <p class="store-alt store-alt-android"><a href="https://apps.apple.com/app/pack-nap/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">On iPhone? Get it on the App Store</a></p>
     </div>
+    <aside class="promo-banner" aria-label="Premium offer">
+      <div class="promo-banner-inner">
+        <p class="promo-headline">The first 100 parents get a month of Premium</p>
+        <p class="promo-code-line">Use code <strong class="promo-code">PACKNAP</strong></p>
+        <a class="promo-btn" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'RedeemClick', {store: 'app_store', code: 'PACKNAP'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('redeem_click_ios', {store: 'app_store', code: 'PACKNAP'}); }">Redeem on iPhone</a>
+        <p class="promo-android">On Android: open Pack &amp; Nap &gt; Premium &gt; Monthly, then on the Google Play sheet tap your payment method &gt; <span class="promo-android-code">Redeem code &gt; <strong class="promo-code">PACKNAP</strong></span></p>
+        <p class="promo-fineprint">Then $4.99/month. Cancel anytime. Offer ends Dec 31,&nbsp;2026.</p>
+      </div>
+    </aside>
     <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/walkthrough-poster.jpg" width="720" height="1280" aria-label="Short walkthrough of the Pack &amp; Nap app: your trip, a packing list for each kid, items checked off, and the nap schedule. No ads in the app.">
       <source src="images/walkthrough-silent.mp4" type="video/mp4">
     </video>
