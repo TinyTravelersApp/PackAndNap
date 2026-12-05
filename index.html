@@ -228,90 +228,42 @@
       .screens { display: grid; grid-template-columns: repeat(4, 1fr); overflow-x: visible; }
     }
 
-    .promo-banner {
-      background: #fff;
-      color: #2c3e50;
-      text-align: center;
-      padding: 16px 20px 18px;
-      margin: 20px auto 0;
+    .redeem-note {
+      margin: 14px auto 0;
       max-width: 800px;
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .promo-banner-inner { max-width: 800px; margin: 0 auto; }
-    .promo-headline {
-      margin: 0 0 6px;
-      color: #6c5ce7;
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .promo-code-line { margin: 0 0 12px; font-size: 1.05rem; }
-    .promo-android-code { white-space: nowrap; }
-    .promo-code {
-      display: inline-block;
-      margin-left: 2px;
-      padding: 2px 8px;
-      background: #f0edff;
-      color: #6c5ce7;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    }
-    .promo-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #6c5ce7;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.05rem;
-      line-height: 1.25;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      opacity: 0.85;
       text-align: center;
-      min-height: 52px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      text-decoration: none;
     }
-    .promo-btn:hover { text-decoration: none; opacity: 0.92; color: #fff; }
-    .promo-btn:focus-visible {
-      outline: 3px solid #6c5ce7;
+    .redeem-note a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .redeem-note a:hover { opacity: 0.9; }
+    .redeem-note a:focus-visible {
+      outline: 3px solid #fff;
       outline-offset: 3px;
     }
-    .promo-android {
-      margin: 12px 0 0;
-      font-size: 0.95rem;
+    .redeem-android {
+      margin: 6px auto 0;
+      max-width: 800px;
+      font-size: 0.85rem;
       line-height: 1.45;
-      color: #4a5568;
+      opacity: 0.75;
+      text-align: center;
     }
-    .promo-fineprint {
-      margin: 10px 0 0;
-      font-size: 0.82rem;
-      color: #7f8c8d;
-    }
-
-    html[data-store-platform="android"] .promo-banner-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    html[data-store-platform="android"] .promo-android { order: 3; }
-    html[data-store-platform="android"] .promo-btn { order: 4; width: auto; min-width: min(100%, 320px); margin-top: 12px; }
-    html[data-store-platform="android"] .promo-fineprint { order: 5; }
+    html[data-store-platform="ios"] .redeem-android { display: none; }
     @media (max-width: 600px) {
-      .promo-banner { padding: 10px 16px 12px; margin: 14px auto 0; }
-      .promo-headline { font-size: 1.05rem; margin: 0 0 4px; }
-      .promo-code-line { margin: 0 0 8px; font-size: 0.98rem; }
-      .promo-btn { width: 100%; min-height: 46px; padding: 10px 18px; font-size: 1rem; }
-      .promo-android { margin: 8px 0 0; font-size: 0.88rem; line-height: 1.35; }
-      .promo-fineprint { margin: 6px 0 0; font-size: 0.75rem; }
+      .redeem-note { margin: 10px auto 0; font-size: 0.85rem; }
+      .redeem-android { margin: 4px auto 0; font-size: 0.8rem; }
     }
     @media (max-width: 600px) and (max-height: 700px) {
       header { padding: 16px 16px 18px; }
       h1 { font-size: 1.7rem; }
-      .promo-banner { padding: 8px 14px 10px; margin: 12px auto 0; }
       .store-cta { margin: 10px auto 0; }
+      .redeem-note { margin: 8px auto 0; }
     }
   </style>
   <script>
@@ -371,15 +323,8 @@
       <p class="store-alt store-alt-ios"><a href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">On Android? Get it on Google Play</a></p>
       <p class="store-alt store-alt-android"><a href="https://apps.apple.com/app/pack-nap/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">On iPhone? Get it on the App Store</a></p>
     </div>
-    <aside class="promo-banner" aria-label="Premium offer">
-      <div class="promo-banner-inner">
-        <p class="promo-headline">The first 100 parents get a month of Premium</p>
-        <p class="promo-code-line">Use code <strong class="promo-code">PACKNAP</strong></p>
-        <a class="promo-btn" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'RedeemClick', {store: 'app_store', code: 'PACKNAP'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('redeem_click_ios', {store: 'app_store', code: 'PACKNAP'}); }">Redeem on iPhone</a>
-        <p class="promo-android">On Android: open Pack &amp; Nap &gt; Premium &gt; Monthly, then on the Google Play sheet tap your payment method &gt; <span class="promo-android-code">Redeem code &gt; <strong class="promo-code">PACKNAP</strong></span></p>
-        <p class="promo-fineprint">Then $4.99/month. Cancel anytime. Offer ends Dec 31,&nbsp;2026.</p>
-      </div>
-    </aside>
+    <p class="redeem-note">Already have the app? <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'RedeemClick', {store: 'app_store', code: 'PACKNAP'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('redeem_click_ios', {store: 'app_store', code: 'PACKNAP'}); }">Use code PACKNAP</a></p>
+    <p class="redeem-android">On Android: open Pack &amp; Nap &gt; Premium &gt; Monthly, then on the Google Play sheet tap your payment method &gt; Redeem code &gt; <strong>PACKNAP</strong></p>
     <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/walkthrough-poster.jpg" width="720" height="1280" aria-label="Short walkthrough of the Pack &amp; Nap app: your trip, a packing list for each kid, items checked off, and the nap schedule. No ads in the app.">
       <source src="images/walkthrough-silent.mp4" type="video/mp4">
     </video>
