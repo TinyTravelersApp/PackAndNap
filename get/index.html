@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pack &amp; Nap</title>
+  <meta name="description" content="Pack &amp; Nap: family trips, minus the chaos. Packing lists and nap schedules for parents traveling with kids.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://packandnap.com/get/">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #2c3e50;
+      margin: 0;
+      background: #f7f9fc;
+    }
+    header {
+      text-align: center;
+      padding: 60px 20px 48px;
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      color: white;
+      border-radius: 0 0 20px 20px;
+    }
+    .logo {
+      display: block;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 22%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      background: #fff;
+    }
+    .tagline {
+      font-size: 1.4rem;
+      font-weight: 600;
+      opacity: 0.95;
+      margin: 0 0 24px;
+    }
+    .opening {
+      display: none;
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+    .store-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #6c5ce7;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      text-align: center;
+      min-height: 56px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    .store-btn:hover { text-decoration: none; opacity: 0.92; }
+    .store-btn:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    html[data-store-platform="ios"] .store-buttons,
+    html[data-store-platform="android"] .store-buttons {
+      display: none;
+    }
+    html[data-store-platform="ios"] .opening-ios,
+    html[data-store-platform="android"] .opening-android {
+      display: block;
+    }
+    .noscript-links {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .noscript-links a { color: #6c5ce7; }
+    @media (max-width: 600px) {
+      header { padding: 40px 16px 36px; }
+      .tagline { font-size: 1.2rem; }
+    }
+  </style>
+  <script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var macWithTouch = /Mac/i.test(ua) && navigator.maxTouchPoints > 1;
+    var platform = null;
+    if (/iPhone|iPad|iPod/i.test(ua) || macWithTouch) {
+      platform = "ios";
+    } else if (/Android/i.test(ua)) {
+      platform = "android";
+    }
+    if (platform) {
+      document.documentElement.setAttribute("data-store-platform", platform);
+    }
+    window.__storePlatform = platform;
+  })();
+  </script>
+  <script type="module">
+    import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
+
+    analytics.init({
+      projectKey: 'hck_pk_DRTEnEEVi38FMN9uh8GH2DL3IaYpGEsM',
+      install: { framework: 'web', agent: 'cursor' },
+      site: 'get',
+      requestBatching: false,
+    });
+    // Module scope is not global; expose for the redirect and click handlers.
+    window.analytics = analytics;
+  </script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2404301296984862');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2404301296984862&amp;ev=PageView&amp;noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <script>
+  (function () {
+    var IOS_URL = "https://apps.apple.com/app/id6827359792";
+    var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.packandnap.app";
+    var platform = window.__storePlatform;
+    if (!platform) return;
+
+    var storeUrl = platform === "ios" ? IOS_URL : ANDROID_URL;
+    var redirected = false;
+    var pixelEventFired = false;
+    var heyCatchFired = false;
+
+    function pixelLoaded() {
+      return typeof fbq === "function" && typeof fbq.callMethod === "function";
+    }
+
+    function fireEvents() {
+      if (!pixelEventFired && typeof fbq === "function") {
+        fbq("trackCustom", "StoreRedirect", { platform: platform });
+        pixelEventFired = true;
+      }
+      if (!heyCatchFired && typeof analytics !== "undefined" && typeof analytics.trackEvent === "function") {
+        analytics.trackEvent("store_redirect", { platform: platform });
+        heyCatchFired = true;
+      }
+    }
+
+    function go() {
+      if (redirected) return;
+      redirected = true;
+      fireEvents();
+      location.replace(storeUrl);
+    }
+
+    function fireThenRedirect() {
+      fireEvents();
+      setTimeout(go, 300);
+    }
+
+    if (pixelLoaded()) {
+      fireThenRedirect();
+      return;
+    }
+
+    var settled = false;
+    var poll = setInterval(function () {
+      if (!pixelLoaded()) return;
+      if (settled) return;
+      settled = true;
+      clearInterval(poll);
+      clearTimeout(fallback);
+      fireThenRedirect();
+    }, 50);
+
+    var fallback = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      clearInterval(poll);
+      go();
+    }, 800);
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    <img class="logo" src="/logo-512.png" alt="Pack &amp; Nap" width="96" height="96">
+    <p class="tagline">Pack &amp; Nap: family trips, minus the chaos</p>
+    <p class="opening opening-ios">Opening the App Store…</p>
+    <p class="opening opening-android">Opening Google Play…</p>
+    <div class="store-buttons">
+      <a class="store-btn" href="https://apps.apple.com/app/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">Get it on iPhone</a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">Get it on Android</a>
+    </div>
+  </header>
+  <noscript>
+    <div class="noscript-links">
+      <p>Get Pack &amp; Nap:</p>
+      <p><a href="https://apps.apple.com/app/id6827359792">Get it on iPhone</a></p>
+      <p><a href="https://play.google.com/store/apps/details?id=com.packandnap.app">Get it on Android</a></p>
+    </div>
+  </noscript>
+</body>
+</html>
