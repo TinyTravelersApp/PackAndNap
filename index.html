@@ -111,6 +111,24 @@
       font-size: 0.95rem;
     }
 
+
+    .launch-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      margin: 22px 0 4px;
+    }
+    .launch-badges a {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      text-decoration: none;
+    }
+    .launch-badges a:hover { opacity: 0.9; text-decoration: none; }
+    .launch-badges img { display: block; height: auto; max-width: 100%; }
+
     .follow-us { margin: 0 0 16px; }
     .follow-us p { margin: 0 0 10px; }
     .social-links { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -408,6 +426,16 @@
     </div>
     <p>&copy; 2026 Pack&amp;Nap LLC. All rights reserved.</p>
     <p><a href="privacy/">Privacy Policy</a> · <a href="delete-account/">Delete your account</a> · Support: <a href="mailto:Pack.Nap.App@gmail.com" onclick="if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('contact_click'); }">Pack.Nap.App@gmail.com</a></p>
+
+    <nav class="launch-badges" aria-label="Listed on">
+      <a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&amp;theme=neutral" width="160" alt="Fazier badge" style="width: 160px; height: auto;"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club">
+        <img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486">
+      </a>
+      <a href="https://smollaunch.com" target="_blank" rel="noopener">
+        <img src="https://smollaunch.com/badges/featured.svg" alt="Featured on Smol Launch" loading="lazy" width="250" height="60">
+      </a>
+    </nav>
   </footer>
 </body>
 </html>
