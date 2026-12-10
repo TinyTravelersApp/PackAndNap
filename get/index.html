@@ -71,9 +71,20 @@
       outline: 3px solid #fff;
       outline-offset: 3px;
     }
-    html[data-store-platform="ios"] .store-buttons,
-    html[data-store-platform="android"] .store-buttons {
+    /* Mobile: keep the store buttons visible as a fallback if the redirect is blocked. */
+    html[data-store-platform="ios"] .store-btn-android,
+    html[data-store-platform="android"] .store-btn-ios {
       display: none;
+    }
+    .fallback-note {
+      display: none;
+      margin: 18px 0 10px;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+    html[data-store-platform="ios"] .fallback-note,
+    html[data-store-platform="android"] .fallback-note {
+      display: block;
     }
     html[data-store-platform="ios"] .opening-ios,
     html[data-store-platform="android"] .opening-android {
@@ -140,13 +151,36 @@
   (function () {
     var IOS_URL = "https://apps.apple.com/app/id6827359792";
     var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.packandnap.app";
+    // Hard cap: redirect no later than this many ms after this script runs,
+    // whether or not the tracking scripts have loaded.
+    var MAX_WAIT_MS = 450;
+    // Once the pixel is ready, give tracking this long to send before leaving.
+    var AFTER_TRACKING_MS = 300;
+
     var platform = window.__storePlatform;
     if (!platform) return;
 
-    var storeUrl = platform === "ios" ? IOS_URL : ANDROID_URL;
+    // Forward any utm_* params from the ad link to Google Play's install referrer.
+    function withPlayReferrer(url) {
+      try {
+        var incoming = new URLSearchParams(location.search);
+        var utm = new URLSearchParams();
+        incoming.forEach(function (value, key) {
+          if (/^utm_/i.test(key)) utm.append(key, value);
+        });
+        var qs = utm.toString();
+        if (qs) url += (url.indexOf("?") === -1 ? "?" : "&") + "referrer=" + encodeURIComponent(qs);
+      } catch (e) {}
+      return url;
+    }
+
+    var storeUrl = platform === "ios" ? IOS_URL : withPlayReferrer(ANDROID_URL);
+
     var redirected = false;
     var pixelEventFired = false;
     var heyCatchFired = false;
+    var poll = null;
+    var deadline = null;
 
     function pixelLoaded() {
       return typeof fbq === "function" && typeof fbq.callMethod === "function";
@@ -157,8 +191,8 @@
         fbq("trackCustom", "StoreRedirect", { platform: platform });
         pixelEventFired = true;
       }
-      if (!heyCatchFired && typeof analytics !== "undefined" && typeof analytics.trackEvent === "function") {
-        analytics.trackEvent("store_redirect", { platform: platform });
+      if (!heyCatchFired && window.analytics && typeof window.analytics.trackEvent === "function") {
+        window.analytics.trackEvent("store_redirect", { platform: platform });
         heyCatchFired = true;
       }
     }
@@ -166,36 +200,24 @@
     function go() {
       if (redirected) return;
       redirected = true;
+      clearInterval(poll);
+      clearTimeout(deadline);
       fireEvents();
       location.replace(storeUrl);
     }
 
-    function fireThenRedirect() {
+    // Queue the events right away (the pixel stub queues until fbevents.js loads).
+    fireEvents();
+
+    var scheduled = false;
+    poll = setInterval(function () {
       fireEvents();
-      setTimeout(go, 300);
-    }
+      if (scheduled || !pixelLoaded()) return;
+      scheduled = true;
+      setTimeout(go, AFTER_TRACKING_MS);
+    }, 40);
 
-    if (pixelLoaded()) {
-      fireThenRedirect();
-      return;
-    }
-
-    var settled = false;
-    var poll = setInterval(function () {
-      if (!pixelLoaded()) return;
-      if (settled) return;
-      settled = true;
-      clearInterval(poll);
-      clearTimeout(fallback);
-      fireThenRedirect();
-    }, 50);
-
-    var fallback = setTimeout(function () {
-      if (settled) return;
-      settled = true;
-      clearInterval(poll);
-      go();
-    }, 800);
+    deadline = setTimeout(go, MAX_WAIT_MS);
   })();
   </script>
 </head>
@@ -205,9 +227,10 @@
     <p class="tagline">Pack &amp; Nap: family trips, minus the chaos</p>
     <p class="opening opening-ios">Opening the App Store…</p>
     <p class="opening opening-android">Opening Google Play…</p>
+    <p class="fallback-note">Not redirected? Tap below.</p>
     <div class="store-buttons">
-      <a class="store-btn" href="https://apps.apple.com/app/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">Get it on iPhone</a>
-      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">Get it on Android</a>
+      <a class="store-btn store-btn-ios" href="https://apps.apple.com/app/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">Get it on iPhone</a>
+      <a class="store-btn store-btn-android" href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">Get it on Android</a>
     </div>
   </header>
   <noscript>
