@@ -90,6 +90,11 @@
     html[data-store-platform="android"] .opening-android {
       display: block;
     }
+    html[data-inapp="1"] .opening { display: none !important; }
+    html[data-inapp="1"] .fallback-note { display: none !important; }
+    html[data-inapp="1"] .inapp-note { display: block; }
+    .inapp-note { display: none; margin: 0 0 18px; font-size: 1.05rem; opacity: 0.95; }
+    html[data-inapp="1"] .store-btn { font-size: 1.2rem; min-height: 64px; padding: 16px 30px; }
     .noscript-links {
       max-width: 800px;
       margin: 30px auto;
@@ -116,6 +121,11 @@
       document.documentElement.setAttribute("data-store-platform", platform);
     }
     window.__storePlatform = platform;
+    // Facebook / Instagram / TikTok / Snapchat / LinkedIn / Pinterest in-app browsers:
+    // a script redirect to the store often stalls there, so wait for a real tap instead.
+    var inApp = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Pinterest|Line\//i.test(ua);
+    window.__inApp = inApp;
+    if (inApp) document.documentElement.setAttribute("data-inapp", "1");
   })();
   </script>
   <script type="module">
@@ -124,7 +134,6 @@
     analytics.init({
       projectKey: 'hck_pk_DRTEnEEVi38FMN9uh8GH2DL3IaYpGEsM',
       install: { framework: 'web', agent: 'cursor' },
-      site: 'get',
       requestBatching: false,
     });
     // Module scope is not global; expose for the redirect and click handlers.
@@ -159,6 +168,8 @@
 
     var platform = window.__storePlatform;
     if (!platform) return;
+    // In-app browsers: show the big tap button (no auto-redirect). The tap is the install intent.
+    if (window.__inApp) return;
 
     // Forward any utm_* params from the ad link to Google Play's install referrer.
     function withPlayReferrer(url) {
@@ -227,6 +238,7 @@
     <p class="tagline">Pack &amp; Nap: family trips, minus the chaos</p>
     <p class="opening opening-ios">Opening the App Store…</p>
     <p class="opening opening-android">Opening Google Play…</p>
+    <p class="inapp-note">Packing lists for every kid, and day plans that fit around naps. Tap to open the store.</p>
     <p class="fallback-note">Not redirected? Tap below.</p>
     <div class="store-buttons">
       <a class="store-btn store-btn-ios" href="https://apps.apple.com/app/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">Get it on iPhone</a>
