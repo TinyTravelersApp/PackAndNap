@@ -246,6 +246,42 @@
       .screens { display: grid; grid-template-columns: repeat(4, 1fr); overflow-x: visible; }
     }
 
+    .redeem-box { margin: 12px auto 0; max-width: 640px; text-align: center; }
+    .redeem-box > summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 2px; }
+    .redeem-box > summary::-webkit-details-marker { display: none; }
+    .redeem-box > summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .redeem-panel {
+      margin: 10px auto 0; padding: 14px 16px; text-align: left;
+      background: #fff; color: #2c3e50; border-radius: 12px;
+      font-size: 0.92rem; line-height: 1.45;
+    }
+    .redeem-panel p, .redeem-panel ol { margin: 0 0 8px; }
+    .redeem-code-row { text-align: center; }
+    .redeem-code {
+      display: inline-block; padding: 6px 14px; margin-right: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em;
+      border: 2px dashed #6c5ce7; border-radius: 8px; color: #6c5ce7;
+      -webkit-user-select: all; user-select: all;
+    }
+    .redeem-copy {
+      font: inherit; font-weight: 700; cursor: pointer;
+      padding: 8px 14px; min-height: 40px; border-radius: 8px;
+      border: 0; background: #6c5ce7; color: #fff;
+    }
+    .redeem-copy:focus-visible { outline: 3px solid #2c3e50; outline-offset: 2px; }
+    .redeem-status { text-align: center; min-height: 1.2em; font-weight: 600; color: #2e7d32; }
+    .redeem-steps-ios { padding-left: 22px; }
+    .redeem-steps-android, .redeem-steps-desktop { display: none; }
+    html[data-store-platform="android"] .redeem-steps-ios,
+    html[data-store-platform="android"] .redeem-alt { display: none; }
+    html[data-store-platform="android"] .redeem-steps-android,
+    html[data-store-platform="both"] .redeem-steps-android,
+    html[data-store-platform="both"] .redeem-steps-desktop { display: block; }
+    .redeem-inapp { display: none; }
+    html[data-inapp="1"] .redeem-inapp { display: block; }
+    .redeem-alt a { color: #6c5ce7; }
+    .redeem-alt-note { color: #4a5568; font-size: 0.85rem; }
     .redeem-note {
       margin: 14px auto 0;
       max-width: 800px;
@@ -295,6 +331,9 @@
       platform = "android";
     }
     document.documentElement.setAttribute("data-store-platform", platform);
+    if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Pinterest|Line\//i.test(ua)) {
+      document.documentElement.setAttribute("data-inapp", "1");
+    }
   })();
   </script>
   <script type="module">
@@ -341,8 +380,23 @@
       <p class="store-alt store-alt-ios"><a href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">On Android? Get it on Google Play</a></p>
       <p class="store-alt store-alt-android"><a href="https://apps.apple.com/app/pack-nap/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">On iPhone? Get it on the App Store</a></p>
     </div>
-    <p class="redeem-note">Already have the app? <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'RedeemClick', {store: 'app_store', code: 'PACKNAP'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('redeem_click_ios', {store: 'app_store', code: 'PACKNAP'}); }">Use code PACKNAP</a></p>
-    <p class="redeem-android">On Android: open Pack &amp; Nap &gt; Premium &gt; Monthly, then on the Google Play sheet tap your payment method &gt; Redeem code &gt; <strong>PACKNAP</strong></p>
+    <details class="redeem-box" id="redeem-box">
+      <summary class="redeem-note">Have code <strong>PACKNAP</strong>? See how to use it</summary>
+      <div class="redeem-panel">
+        <p class="redeem-lead">PACKNAP is a Premium code for the first 100 parents. Install Pack &amp; Nap on your phone first, then use the code.</p>
+        <p class="redeem-code-row"><span class="redeem-code" id="redeem-code">PACKNAP</span> <button type="button" class="redeem-copy" id="redeem-copy">Copy code</button></p>
+        <p class="redeem-status" id="redeem-status" role="status" aria-live="polite"></p>
+        <ol class="redeem-steps redeem-steps-ios">
+          <li>Get Pack &amp; Nap from the App Store first.</li>
+          <li>Open the App Store, tap your profile picture, then tap <strong>Redeem Gift Card or Code</strong>.</li>
+          <li>Enter <strong>PACKNAP</strong> and tap <strong>Redeem</strong>.</li>
+        </ol>
+        <p class="redeem-steps redeem-steps-android">On Android: open Pack &amp; Nap &gt; Premium &gt; Monthly, then on the Google Play sheet tap your payment method &gt; Redeem code &gt; <strong>PACKNAP</strong></p>
+        <p class="redeem-steps redeem-steps-desktop">On a computer? Install Pack &amp; Nap on your phone first, then follow the steps for your phone.</p>
+        <p class="redeem-inapp">Opened this page inside Instagram, Facebook or TikTok? Copy the code here. If the App Store sheet will not open, use the menu (&#8943;) and choose to open the page in your browser.</p>
+        <p class="redeem-alt"><a id="redeem-apple" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP">Or open Apple&#8217;s redeem page</a> <span class="redeem-alt-note">(opens the App Store on an iPhone, best from Safari. If you see a blank page, go back and use the steps above.)</span></p>
+      </div>
+    </details>
     <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/walkthrough-poster.jpg" width="720" height="1280" aria-label="Short walkthrough of the Pack &amp; Nap app: your trip, a packing list for each kid, items checked off, and the nap schedule. No ads in the app.">
       <source src="images/walkthrough-silent.mp4" type="video/mp4">
     </video>
@@ -437,5 +491,36 @@
       </a>
     </nav>
   </footer>
+  <script>
+  (function () {
+    var btn = document.getElementById('redeem-copy');
+    var status = document.getElementById('redeem-status');
+    var box = document.getElementById('redeem-box');
+    if (!btn || !box) return;
+    // Links such as /premium/#redeem open the code panel.
+    if (location.hash === '#redeem-box' || location.hash === '#redeem') box.open = true;
+    function track(name) {
+      try { if (window.analytics && typeof window.analytics.trackEvent === 'function') window.analytics.trackEvent(name, {code: 'PACKNAP'}); } catch (e) {}
+    }
+    box.addEventListener('toggle', function () { if (box.open) track('redeem_panel_open'); });
+    function done(ok) {
+      status.textContent = ok ? 'Copied PACKNAP' : 'Press and hold PACKNAP to copy it';
+      if (ok) track('redeem_code_copied');
+    }
+    function fallback() {
+      try {
+        var el = document.getElementById('redeem-code');
+        var range = document.createRange(); range.selectNodeContents(el);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        done(document.execCommand('copy'));
+      } catch (e) { done(false); }
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText('PACKNAP').then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    });
+  })();
+  </script>
 </body>
 </html>
