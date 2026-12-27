@@ -319,6 +319,39 @@
       .store-cta { margin: 10px auto 0; }
       .redeem-note { margin: 8px auto 0; }
     }
+    .safari-banner {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      padding: 14px 16px;
+      background: #f0edff;
+      color: #2c3e50;
+      border: 2px solid #fff;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    html[data-inapp="1"][data-ios="1"] .safari-banner { display: block; }
+    .safari-banner p { margin: 0 0 10px; font-weight: 600; }
+    .safari-banner .safari-copy {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #6c5ce7;
+      color: #fff;
+    }
+    .safari-copy:focus-visible { outline: 3px solid #2c3e50; outline-offset: 2px; }
+    .safari-banner .safari-manual { margin: 10px 0 0; font-weight: 400; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+    html[data-inapp="1"] #redeem-box .redeem-alt,
+    html[data-inapp="1"] #redeem-box #redeem-apple { display: none !important; }
   </style>
   <script>
   (function () {
@@ -331,6 +364,7 @@
       platform = "android";
     }
     document.documentElement.setAttribute("data-store-platform", platform);
+    if (platform === "ios") document.documentElement.setAttribute("data-ios", "1");
     if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Pinterest|Line\//i.test(ua)) {
       document.documentElement.setAttribute("data-inapp", "1");
     }
@@ -371,6 +405,10 @@
     <h1>Pack & Nap</h1>
     <div class="tagline">Pack smarter. Nap easier.</div>
     <div class="store-cta">
+      <div class="safari-banner" role="note">
+        <p>Opened from Facebook or Instagram? Tap ••• &rarr; Open in Safari, then tap Get Pack &amp; Nap on the App Store.</p>
+        <button type="button" class="safari-copy" aria-live="polite">Copy App Store link</button>
+      </div>
       <div class="store-buttons">
         <a class="store-btn store-btn-ios" href="https://apps.apple.com/app/pack-nap/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">Get Pack &amp; Nap on the App Store</a>
         <a class="store-btn store-btn-android" href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">Get Pack &amp; Nap on Google Play</a>
@@ -393,7 +431,7 @@
         </ol>
         <p class="redeem-steps redeem-steps-android">On Android: open Pack &amp; Nap &gt; Premium &gt; Monthly, then on the Google Play sheet tap your payment method &gt; Redeem code &gt; <strong>PACKNAP</strong></p>
         <p class="redeem-steps redeem-steps-desktop">On a computer? Install Pack &amp; Nap on your phone first, then follow the steps for your phone.</p>
-        <p class="redeem-inapp">Opened this page inside Instagram, Facebook or TikTok? Copy the code here. If the App Store sheet will not open, use the menu (&#8943;) and choose to open the page in your browser.</p>
+        <p class="redeem-inapp">Opened this page inside another app? Copy the code here and follow the steps above to enter it yourself.</p>
         <p class="redeem-alt"><a id="redeem-apple" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6827359792&amp;code=PACKNAP">Or open Apple&#8217;s redeem page</a> <span class="redeem-alt-note">(opens the App Store on an iPhone, best from Safari. If you see a blank page, go back and use the steps above.)</span></p>
       </div>
     </details>
@@ -519,6 +557,66 @@
       if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
         navigator.clipboard.writeText('PACKNAP').then(function () { done(true); }, fallback);
       } else { fallback(); }
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    var APP_STORE_URL = "https://apps.apple.com/app/id6827359792";
+    var buttons = document.querySelectorAll(".safari-copy");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var original = btn.textContent;
+      var timer = null;
+      var banner = btn.parentNode;
+      function done(ok) {
+        clearTimeout(timer);
+        var manual = banner.querySelector(".safari-manual");
+        if (manual) manual.parentNode.removeChild(manual);
+        if (ok) {
+          btn.textContent = "Copied! Paste in Safari";
+          timer = setTimeout(function () { btn.textContent = original; }, 4000);
+        } else {
+          btn.textContent = original;
+          manual = document.createElement("p");
+          manual.className = "safari-manual";
+          manual.textContent = "Press and hold to copy: " + APP_STORE_URL;
+          banner.appendChild(manual);
+        }
+      }
+      function fallback() {
+        var ok = false;
+        var ta = document.createElement("textarea");
+        try {
+          ta.value = APP_STORE_URL;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.opacity = "0";
+          ta.style.fontSize = "16px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        if (ta.parentNode) ta.parentNode.removeChild(ta);
+        try { btn.focus({ preventScroll: true }); } catch (e) {}
+        done(ok);
+      }
+      btn.addEventListener("click", function () {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(APP_STORE_URL).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        } catch (e) {
+          fallback();
+        }
+      });
     });
   })();
   </script>

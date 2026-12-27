@@ -37,6 +37,37 @@
     .code-link { display: inline-block; margin-top: 14px; color: #fff; }
     .more { text-align: center; margin: 26px 16px; }
     .more a { color: #6c5ce7; }
+    .safari-banner {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      padding: 14px 16px;
+      background: #f0edff;
+      color: #2c3e50;
+      border: 2px solid #fff;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    html[data-inapp="1"][data-ios="1"] .safari-banner { display: block; }
+    .safari-banner p { margin: 0 0 10px; font-weight: 600; }
+    .safari-banner .safari-copy {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #6c5ce7;
+      color: #fff;
+    }
+    .safari-copy:focus-visible { outline: 3px solid #2c3e50; outline-offset: 2px; }
+    .safari-banner .safari-manual { margin: 10px 0 0; font-weight: 400; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
   </style>
   <script>
   (function () {
@@ -46,6 +77,8 @@
     if (/iPhone|iPad|iPod/i.test(ua) || macWithTouch) platform = "ios";
     else if (/Android/i.test(ua)) platform = "android";
     document.documentElement.setAttribute("data-store-platform", platform);
+    if (platform === "ios") document.documentElement.setAttribute("data-ios", "1");
+    if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Pinterest|Line\//i.test(ua)) document.documentElement.setAttribute("data-inapp", "1");
   })();
   </script>
   <script type="module">
@@ -64,6 +97,10 @@
     <img class="logo" src="/logo-512.png" alt="Pack &amp; Nap" width="88" height="88">
     <h1>Pack &amp; Nap Premium</h1>
     <p class="lead">Premium is part of the Pack &amp; Nap app, so the next step is getting the app on your phone. Packing lists for each kid, plus nap, meal and bedtime schedules for family trips.</p>
+    <div class="safari-banner" role="note">
+      <p>Opened from Facebook or Instagram? Tap ••• &rarr; Open in Safari, then tap Get Pack &amp; Nap on the App Store.</p>
+      <button type="button" class="safari-copy" aria-live="polite">Copy App Store link</button>
+    </div>
     <div class="store-buttons">
       <a class="store-btn store-btn-ios" href="https://apps.apple.com/app/pack-nap/id6827359792" onclick="if (window.analytics &amp;&amp; typeof window.analytics.trackEvent === 'function') { window.analytics.trackEvent('store_click_ios', {store: 'app_store', from: 'premium'}); }">Get Pack &amp; Nap on the App Store</a>
       <a class="store-btn store-btn-android" href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (window.analytics &amp;&amp; typeof window.analytics.trackEvent === 'function') { window.analytics.trackEvent('store_click_android', {store: 'google_play', from: 'premium'}); }">Get Pack &amp; Nap on Google Play</a>
@@ -72,5 +109,65 @@
     <a class="code-link" href="/#redeem-box">Have code PACKNAP? See how to use it</a>
   </header>
   <p class="more"><a href="/">See what Pack &amp; Nap does</a> &middot; <a href="/privacy/">Privacy Policy</a></p>
+  <script>
+  (function () {
+    var APP_STORE_URL = "https://apps.apple.com/app/id6827359792";
+    var buttons = document.querySelectorAll(".safari-copy");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var original = btn.textContent;
+      var timer = null;
+      var banner = btn.parentNode;
+      function done(ok) {
+        clearTimeout(timer);
+        var manual = banner.querySelector(".safari-manual");
+        if (manual) manual.parentNode.removeChild(manual);
+        if (ok) {
+          btn.textContent = "Copied! Paste in Safari";
+          timer = setTimeout(function () { btn.textContent = original; }, 4000);
+        } else {
+          btn.textContent = original;
+          manual = document.createElement("p");
+          manual.className = "safari-manual";
+          manual.textContent = "Press and hold to copy: " + APP_STORE_URL;
+          banner.appendChild(manual);
+        }
+      }
+      function fallback() {
+        var ok = false;
+        var ta = document.createElement("textarea");
+        try {
+          ta.value = APP_STORE_URL;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.opacity = "0";
+          ta.style.fontSize = "16px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        if (ta.parentNode) ta.parentNode.removeChild(ta);
+        try { btn.focus({ preventScroll: true }); } catch (e) {}
+        done(ok);
+      }
+      btn.addEventListener("click", function () {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(APP_STORE_URL).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        } catch (e) {
+          fallback();
+        }
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

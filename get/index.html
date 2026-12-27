@@ -106,6 +106,37 @@
       header { padding: 40px 16px 36px; }
       .tagline { font-size: 1.2rem; }
     }
+    .safari-banner {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      padding: 14px 16px;
+      background: #f0edff;
+      color: #2c3e50;
+      border: 2px solid #fff;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    html[data-inapp="1"][data-ios="1"] .safari-banner { display: block; }
+    .safari-banner p { margin: 0 0 10px; font-weight: 600; }
+    .safari-banner .safari-copy {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #6c5ce7;
+      color: #fff;
+    }
+    .safari-copy:focus-visible { outline: 3px solid #2c3e50; outline-offset: 2px; }
+    .safari-banner .safari-manual { margin: 10px 0 0; font-weight: 400; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
   </style>
   <script>
   (function () {
@@ -121,6 +152,7 @@
       document.documentElement.setAttribute("data-store-platform", platform);
     }
     window.__storePlatform = platform;
+    if (platform === "ios") document.documentElement.setAttribute("data-ios", "1");
     // Facebook / Instagram / TikTok / Snapchat / LinkedIn / Pinterest in-app browsers:
     // a script redirect to the store often stalls there, so wait for a real tap instead.
     var inApp = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Pinterest|Line\//i.test(ua);
@@ -166,11 +198,6 @@
     // Once the pixel is ready, give tracking this long to send before leaving.
     var AFTER_TRACKING_MS = 300;
 
-    var platform = window.__storePlatform;
-    if (!platform) return;
-    // In-app browsers: show the big tap button (no auto-redirect). The tap is the install intent.
-    if (window.__inApp) return;
-
     // Forward any utm_* params from the ad link to Google Play's install referrer.
     function withPlayReferrer(url) {
       try {
@@ -184,6 +211,24 @@
       } catch (e) {}
       return url;
     }
+
+    // Keep campaign details on the Google Play button, including in in-app browsers.
+    function updatePlayButtons() {
+      var playUrl = withPlayReferrer(ANDROID_URL);
+      if (playUrl === ANDROID_URL) return;
+      var links = document.querySelectorAll('a[href="' + ANDROID_URL + '"]');
+      Array.prototype.forEach.call(links, function (link) { link.setAttribute("href", playUrl); });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", updatePlayButtons);
+    } else {
+      updatePlayButtons();
+    }
+
+    var platform = window.__storePlatform;
+    if (!platform) return;
+    // In-app browsers: show the big tap button (no auto-redirect). The tap is the install intent.
+    if (window.__inApp) return;
 
     var storeUrl = platform === "ios" ? IOS_URL : withPlayReferrer(ANDROID_URL);
 
@@ -240,6 +285,10 @@
     <p class="opening opening-android">Opening Google Play…</p>
     <p class="inapp-note">Packing lists for every kid, and day plans that fit around naps. Tap to open the store.</p>
     <p class="fallback-note">Not redirected? Tap below.</p>
+    <div class="safari-banner" role="note">
+      <p>Opened from Facebook or Instagram? Tap ••• &rarr; Open in Safari, then tap Get it on iPhone.</p>
+      <button type="button" class="safari-copy" aria-live="polite">Copy App Store link</button>
+    </div>
     <div class="store-buttons">
       <a class="store-btn store-btn-ios" href="https://apps.apple.com/app/id6827359792" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'app_store'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_ios', {store: 'app_store'}); }">Get it on iPhone</a>
       <a class="store-btn store-btn-android" href="https://play.google.com/store/apps/details?id=com.packandnap.app" onclick="if (typeof fbq === 'function') { fbq('trackCustom', 'StoreClick', {store: 'google_play'}); } if (typeof analytics !== 'undefined' && typeof analytics.trackEvent === 'function') { analytics.trackEvent('store_click_android', {store: 'google_play'}); }">Get it on Android</a>
@@ -252,5 +301,65 @@
       <p><a href="https://play.google.com/store/apps/details?id=com.packandnap.app">Get it on Android</a></p>
     </div>
   </noscript>
+  <script>
+  (function () {
+    var APP_STORE_URL = "https://apps.apple.com/app/id6827359792";
+    var buttons = document.querySelectorAll(".safari-copy");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var original = btn.textContent;
+      var timer = null;
+      var banner = btn.parentNode;
+      function done(ok) {
+        clearTimeout(timer);
+        var manual = banner.querySelector(".safari-manual");
+        if (manual) manual.parentNode.removeChild(manual);
+        if (ok) {
+          btn.textContent = "Copied! Paste in Safari";
+          timer = setTimeout(function () { btn.textContent = original; }, 4000);
+        } else {
+          btn.textContent = original;
+          manual = document.createElement("p");
+          manual.className = "safari-manual";
+          manual.textContent = "Press and hold to copy: " + APP_STORE_URL;
+          banner.appendChild(manual);
+        }
+      }
+      function fallback() {
+        var ok = false;
+        var ta = document.createElement("textarea");
+        try {
+          ta.value = APP_STORE_URL;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.opacity = "0";
+          ta.style.fontSize = "16px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        if (ta.parentNode) ta.parentNode.removeChild(ta);
+        try { btn.focus({ preventScroll: true }); } catch (e) {}
+        done(ok);
+      }
+      btn.addEventListener("click", function () {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+            navigator.clipboard.writeText(APP_STORE_URL).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        } catch (e) {
+          fallback();
+        }
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
